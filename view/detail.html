@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success | Car24</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            /* Premium dark radial gradient */
+            background: radial-gradient(circle at top left, #2c3e50, #000000);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Road Lines */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,0.05) 50px, rgba(255,255,255,0.05) 100px);
+            bottom: 20%;
+            transform: perspective(500px) rotateX(45deg);
+            animation: moveRoad 2s linear infinite;
+        }
+
+        @keyframes moveRoad {
+            from { transform: perspective(500px) rotateX(45deg) translateX(0); }
+            to { transform: perspective(500px) rotateX(45deg) translateX(-100px); }
+        }
+
+        /* Glassmorphism Success Card */
+        .success-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            z-index: 1;
+            max-width: 450px;
+            width: 90%;
+            color: white;
+        }
+
+        .check-icon {
+            font-size: 60px;
+            color: #22c55e;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.4));
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #ffffff;
+            color: #1a1a1a;
+            padding: 15px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .home-btn:hover {
+            background: #ff4d4d;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.3);
+        }
+
+        .ref-id {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .brand {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .brand span {
+            color: #ff4d4d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-card">
+        <span class="check-icon">✔</span>
+        <h1>Thank You!</h1>
+        <p>Your vehicle details have been <b>submitted successfully</b>. Our team will contact you shortly for the next steps.</p>
+        
+        <a href="/" class="home-btn">Back to Home</a>
+
+        <div class="ref-id">Reference ID: #C24-88291</div>
+        <div class="brand">CAR<span>24</span></div>
+    </div>
+
+</body>
+</html>

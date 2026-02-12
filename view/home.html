@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car24 | Buy & Sell Cars</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            /* Matching the premium dark radial gradient */
+            background: radial-gradient(circle at top left, #2c3e50, #000000);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            color: white;
+        }
+
+        /* Animated Road Lines */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,0.05) 50px, rgba(255,255,255,0.05) 100px);
+            bottom: 20%;
+            transform: perspective(500px) rotateX(45deg);
+            animation: moveRoad 2s linear infinite;
+        }
+
+        @keyframes moveRoad {
+            from { transform: perspective(500px) rotateX(45deg) translateX(0); }
+            to { transform: perspective(500px) rotateX(45deg) translateX(-100px); }
+        }
+
+        /* Glassmorphism Hero Card */
+        .hero-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            z-index: 1;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            color: #ff4d4d;
+            text-shadow: 0 0 20px rgba(255, 77, 77, 0.5);
+        }
+
+        .tagline {
+            color: #aaa;
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: #ff4d4d;
+            margin: 0 auto 40px;
+            border-radius: 2px;
+        }
+
+        .cta-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        /* Premium Button */
+        .sell-btn {
+            display: inline-block;
+            background: #ff4d4d;
+            color: white;
+            padding: 18px 45px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sell-btn:hover {
+            background: #ffffff;
+            color: #ff4d4d;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-links {
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-links span {
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-card">
+        <div class="logo">CAR<span>24</span></div>
+        <p class="tagline">The Ultimate Destination for Quality Cars</p>
+        
+        <div class="divider"></div>
+
+        <div class="cta-section">
+            <h2>Ready to upgrade your ride?</h2>
+            <a href="/host/cars" class="sell-btn">Sell Your Car &rarr;</a>
+        </div>
+
+        <div class="footer-links">
+            Browse Inventory <span>|</span> Inspection Services <span>|</span> About Us
+        </div>
+    </div>
+
+</body>
+</html>

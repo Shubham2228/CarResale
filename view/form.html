@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car24 | Submit Details</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* High-end Deep Radial Gradient */
+            background: radial-gradient(circle at top left, #2c3e50, #000000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Road Lines Background */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,0.05) 50px, rgba(255,255,255,0.05) 100px);
+            bottom: 15%;
+            transform: perspective(500px) rotateX(45deg);
+            animation: moveRoad 2s linear infinite;
+        }
+
+        @keyframes moveRoad {
+            from { transform: perspective(500px) rotateX(45deg) translateX(0); }
+            to { transform: perspective(500px) rotateX(45deg) translateX(-100px); }
+        }
+
+        /* Glassmorphism Form Container */
+        .form-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 450px;
+            z-index: 1;
+        }
+
+        h2 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            background: #fff;
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #ff4d4d; /* Car24 Red */
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+        }
+
+        button:hover {
+            background-color: #e63939;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 77, 77, 0.5);
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #aaa;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .home-link:hover {
+            color: #fff;
+        }
+
+        .brand-text {
+            color: #ff4d4d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>CAR<span class="brand-text">24</span> Inquiry</h2>
+    <form action="/host/cars" method="POST">
+        <div class="form-group">
+            <label for="brand">Brand Name</label>
+            <input type="text" id="brand" name="brand" placeholder="e.g. Toyota" required>
+        </div>
+
+        <div class="form-group">
+            <label for="model">Model</label>
+            <input type="text" id="model" name="model" placeholder="e.g. Camry 2024" required>
+        </div>
+
+        <div class="form-group">
+            <label for="contact">Contact Number</label>
+            <input type="tel" id="contact" name="contact" placeholder="9876543210" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email ID</label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+        </div>
+
+        <button type="submit">Submit Vehicle Details</button>
+    </form>
+
+    <a href="/" class="home-link">← Back to Home Page</a>
+</div>
+
+</body>
+</html>
